@@ -47,6 +47,7 @@ public class CustomerDAO {
             while (resultSet.next()) {
 
                 Customer customer = new Customer(
+                        resultSet.getInt("customer_id"),
                         resultSet.getString("first_name"),
                         resultSet.getString("lastname"),
                         resultSet.getString("phone"),
@@ -119,6 +120,7 @@ public class CustomerDAO {
                 if (resultSet.next()) {
 
                     return new Customer(
+                            resultSet.getInt("customer_id"),
                             resultSet.getString("first_name"),
                             resultSet.getString("lastname"),
                             resultSet.getString("phone"),

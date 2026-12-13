@@ -113,4 +113,24 @@ public class ProductDAO {
             return false;
         }
     }
+    public boolean reduceStock(int productId, int quantity) {
+
+        String sql = "UPDATE products " +
+                "SET quantity = quantity - ? " +
+                "WHERE product_id = ? AND quantity >= ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, quantity);
+            statement.setInt(2, productId);
+            statement.setInt(3, quantity);
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

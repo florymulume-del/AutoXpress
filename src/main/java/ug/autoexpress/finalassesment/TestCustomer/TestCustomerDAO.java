@@ -10,6 +10,7 @@ public class TestCustomerDAO {
     public static void main(String[] args) {
 
         Customer customer = new Customer(
+                          1,
                 "eden",
                 "Mulume",
                 "074403292",

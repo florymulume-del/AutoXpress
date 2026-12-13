@@ -22,7 +22,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 import java.sql.SQLException;
-
+import ug.autoexpress.finalassesment.Services.CashSaleService;
+import ug.autoexpress.finalassesment.Services.DeferredSaleService;
 
 public class Main {
 
@@ -181,28 +182,23 @@ public class Main {
                     break;
                 case 3:
 
-                    ProductDAO productDAO = new ProductDAO();
+                    CashSaleService cashSaleService = new CashSaleService();
 
-                    List<Product> products = productDAO.getAllProducts();
+                    cashSaleService.makeCashSale(scanner);
 
-                    System.out.println("AVAILABLE PRODUCTS");
+                    break;
+                case 4: {
+                    DeferredSaleService deferredSaleService =
+                            new DeferredSaleService();
 
-                    for (Product product : products) {
-
-                        System.out.println(
-                                "ID: " + product.getProductId()
-                                        + " | Name: " + product.getName()
-                                        + " | Price: " + product.getUnitPrice()
-                                        + " | Stock: " + product.getQuantity()
-                        );
+                    try {
+                        deferredSaleService.makeDeferredSale(scanner);
+                    } catch (SQLException e) {
+                        System.out.println("Database error: " + e.getMessage());
                     }
 
                     break;
-
-                case 4:
-                    System.out.println("Deferred Sale");
-                    break;
-
+                }
                 case 5: {
 
                     ClinicServiceDAO clinicServiceDAO = new ClinicServiceDAO();
